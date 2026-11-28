@@ -1,5 +1,7 @@
 # Tsehay Slab · ፀሐይ
 
+<p align="center"><img src="documentation/cover.jpg" width="540" alt="Tsehay Slab cover poster, set in Tsehay Slab: ጸሐይ፡ ስላብ — ፀሐይ ስትወጣ ዓለም ይነቃል፤ እናት ስትኖር ቤት ይሞቃል።"></p>
+
 **Specification and specimen:** https://werqaferaw.github.io/tsehay-slab/
 
 **Tsehay Slab** (ፀሐይ, “sun”) is a free and open-source Ethiopic slab serif with a
