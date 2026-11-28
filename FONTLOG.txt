@@ -1,0 +1,47 @@
+FONTLOG for Tsehay Slab
+=======================
+
+This file provides detailed information on the Tsehay Slab Font Software.
+This information should be distributed along with the Tsehay Slab fonts and
+any derivative works.
+
+Basic Font Information
+----------------------
+Tsehay Slab (ፀሐይ, "sun") is a variable Ethiopic slab serif, weight axis
+100–900, with 495 Ethiopic glyphs: all 34 Amharic families in the 7 vowel
+orders plus the wa forms, the labiovelars, Ethiopic numerals and punctuation,
+Ethiopic Supplement, Extended and Extended-A. Basic Latin and Latin-1 come
+from Bitter for mixed-script text.
+
+The pen paths of the Ethiopic letters were traced from Menbere Thin (Aleme
+Tadesse, Sorkin Type). Stroke weights, contrast, curve tension, overshoot and
+bracketed slab serifs were measured on Bitter (Sol Matas) and applied to those
+paths by the scripts in scripts/. The construction is documented with every
+formula in documentation/TsehaySlab_Spec.html.
+
+ChangeLog
+---------
+2026-11-28 (Tsehay Slab) Version 1.000
+- Renamed to Tsehay Slab and prepared for open-source release under the
+  SIL Open Font License 1.1. fsType set to 0 (installable embedding).
+- Black-and-white documentation, specimen and Illustrator files.
+- Whole-font Illustrator document and per-glyph SVGs.
+
+2026-11-05 Pre-release
+- Skeleton fairing (smoothing, on-curve points at extrema, exact straights).
+- Least-squares offset curves; axis-aligned slab terminals; pinhole healing.
+
+Acknowledgements
+----------------
+If you make modifications be sure to add your name (N), email (E), web-address
+(if you have one) (W) and description (D). This list is in alphabetical order.
+
+N: Aleme Tadesse / Sorkin Type
+D: Designers of Menbere, the parent of the Ethiopic pen paths
+
+N: Sol Matas
+D: Designer of Bitter, the parent of the slab construction and the Latin
+
+N: WERQ
+E: werqdb@gmail.com
+D: Designer and maintainer of Tsehay Slab

@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<designspace format="5.0">
+  <axes>
+    <axis tag="wght" name="Weight" minimum="100" maximum="900" default="400">
+      <labels>
+        <label uservalue="100" name="Thin"/>
+        <label uservalue="200" name="ExtraLight"/>
+        <label uservalue="300" name="Light"/>
+        <label uservalue="400" name="Regular" elidable="true"/>
+        <label uservalue="500" name="Medium"/>
+        <label uservalue="600" name="SemiBold"/>
+        <label uservalue="700" name="Bold"/>
+        <label uservalue="800" name="ExtraBold"/>
+        <label uservalue="900" name="Black"/>
+      </labels>
+    </axis>
+  </axes>
+  <sources>
+    <source filename="TsehaySlab-Thin.ufo" familyname="Tsehay Slab" stylename="Thin">
+      <location>
+        <dimension name="Weight" xvalue="100"/>
+      </location>
+    </source>
+    <source filename="TsehaySlab-Regular.ufo" familyname="Tsehay Slab" stylename="Regular">
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </source>
+    <source filename="TsehaySlab-Black.ufo" familyname="Tsehay Slab" stylename="Black">
+      <location>
+        <dimension name="Weight" xvalue="900"/>
+      </location>
+    </source>
+  </sources>
+  <instances>
+    <instance familyname="Tsehay Slab" stylename="Thin" filename="instances/TsehaySlab-Thin.ufo" postscriptfontname="TsehaySlab-Thin" stylemapfamilyname="Tsehay Slab Thin" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="100"/>
+      </location>
+    </instance>
+    <instance familyname="Tsehay Slab" stylename="ExtraLight" filename="instances/TsehaySlab-ExtraLight.ufo" postscriptfontname="TsehaySlab-ExtraLight" stylemapfamilyname="Tsehay Slab ExtraLight" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="200"/>
+      </location>
+    </instance>
+    <instance familyname="Tsehay Slab" stylename="Light" filename="instances/TsehaySlab-Light.ufo" postscriptfontname="TsehaySlab-Light" stylemapfamilyname="Tsehay Slab Light" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="300"/>
+      </location>
+    </instance>
+    <instance familyname="Tsehay Slab" stylename="Regular" filename="instances/TsehaySlab-Regular.ufo" postscriptfontname="TsehaySlab-Regular" stylemapfamilyname="Tsehay Slab" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </instance>
+    <instance familyname="Tsehay Slab" stylename="Medium" filename="instances/TsehaySlab-Medium.ufo" postscriptfontname="TsehaySlab-Medium" stylemapfamilyname="Tsehay Slab Medium" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="500"/>
+      </location>
+    </instance>
+    <instance familyname="Tsehay Slab" stylename="SemiBold" filename="instances/TsehaySlab-SemiBold.ufo" postscriptfontname="TsehaySlab-SemiBold" stylemapfamilyname="Tsehay Slab SemiBold" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="600"/>
+      </location>
+    </instance>
+    <instance familyname="Tsehay Slab" stylename="Bold" filename="instances/TsehaySlab-Bold.ufo" postscriptfontname="TsehaySlab-Bold" stylemapfamilyname="Tsehay Slab" stylemapstylename="bold">
+      <location>
+        <dimension name="Weight" xvalue="700"/>
+      </location>
+    </instance>
+    <instance familyname="Tsehay Slab" stylename="ExtraBold" filename="instances/TsehaySlab-ExtraBold.ufo" postscriptfontname="TsehaySlab-ExtraBold" stylemapfamilyname="Tsehay Slab ExtraBold" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="800"/>
+      </location>
+    </instance>
+    <instance familyname="Tsehay Slab" stylename="Black" filename="instances/TsehaySlab-Black.ufo" postscriptfontname="TsehaySlab-Black" stylemapfamilyname="Tsehay Slab Black" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="900"/>
+      </location>
+    </instance>
+  </instances>
+</designspace>

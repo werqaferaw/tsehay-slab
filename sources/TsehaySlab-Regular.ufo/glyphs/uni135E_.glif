@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni135E" format="2">
+  <unicode hex="135E"/>
+  <outline>
+    <contour>
+      <point x="-351.45000000000005" y="809.1017328995271" type="line"/>
+      <point x="-351.45000000000005" y="912.0017328995272" type="line"/>
+      <point x="-248.55000000000004" y="912.0017328995272" type="line"/>
+      <point x="-248.55000000000004" y="809.1017328995271" type="line"/>
+    </contour>
+  </outline>
+</glyph>

@@ -1,0 +1,12 @@
+fonttools[ufo,woff,unicode]
+fontmake
+ufoLib2
+skia-pathops
+scikit-image
+sknw
+scipy
+networkx
+numpy
+pillow
+brotli
+reportlab

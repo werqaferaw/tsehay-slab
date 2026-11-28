@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni135F" format="2">
+  <unicode hex="135F"/>
+  <outline>
+    <contour>
+      <point x="-436.0940351128055" y="461.71663764195574" type="line"/>
+      <point x="-436.0940351128055" y="510.71663764195574" type="line"/>
+      <point x="-387.0940351128055" y="510.71663764195574" type="line"/>
+      <point x="-387.0940351128055" y="461.71663764195574" type="line"/>
+    </contour>
+    <contour>
+      <point x="-212.90596488719433" y="461.91227563457755" type="line"/>
+      <point x="-212.90596488719433" y="510.91227563457755" type="line"/>
+      <point x="-163.90596488719433" y="510.91227563457755" type="line"/>
+      <point x="-163.90596488719433" y="461.91227563457755" type="line"/>
+    </contour>
+  </outline>
+</glyph>

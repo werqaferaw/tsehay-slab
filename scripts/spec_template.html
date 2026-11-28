@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tsehay Slab Type Specification</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: "Tsehay Slab";
+  src: url(data:font/woff2;base64,__FONT_B64__) format("woff2");
+  font-weight: 100 900;
+  font-display: block;
+}
+/* Plan: specification sheet in black and white only. Tsehay Slab is the display face
+   (its own Latin and Ethiopic), Plex Sans for prose, Plex Mono for numbers and maths.
+   Layout: left rail of section numbers, 12-col content, atlas as a working tool. */
+:root {
+  --paper: #f7f7f7;
+  --panel: #ffffff;
+  --ink: #0b0b0b;
+  --ink-2: #5e5e5e;
+  --rule: #dadada;
+  --green: #0b0b0b;
+  --green-2: #8c8c8c;
+  --wash: #ececec;
+  --on-accent: #ffffff;
+  --graphite: #0b0b0b;
+  --graphite-ink: #f7f7f7;
+  --display: "Tsehay Slab", "Noto Serif Ethiopic", Georgia, serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0e0e0e; --panel: #171717; --ink: #f0f0f0; --ink-2: #a6a6a6; --rule: #2e2e2e;
+    --green: #f2f2f2; --green-2: #8f8f8f; --wash: #222222; --on-accent: #0b0b0b; --graphite: #000000; --graphite-ink: #f2f2f2;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0e0e0e; --panel: #171717; --ink: #f0f0f0; --ink-2: #a6a6a6; --rule: #2e2e2e;
+  --green: #f2f2f2; --green-2: #8f8f8f; --wash: #222222; --on-accent: #0b0b0b; --graphite: #000000; --graphite-ink: #f2f2f2;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.6 var(--body); }
+a { color: var(--green); }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.15; margin: 0; }
+h2 { font-size: 34px; font-weight: 700; }
+h3 { font-size: 21px; font-weight: 600; margin-top: 8px; }
+p { margin: 0; max-width: 68ch; }
+code, .mono { font-family: var(--mono); font-size: 0.92em; }
+.num { font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+/* hero: always graphite */
+.hero { background: var(--graphite); color: var(--graphite-ink); padding: 48px 24px 36px; }
+.hero-in { max-width: 1240px; margin: 0 auto; display: grid; gap: 28px; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: end; }
+.hero .word { font-family: var(--display); font-size: clamp(110px, 17vw, 250px); line-height: 0.95; color: #ffffff; font-variation-settings: "wght" var(--hw, 760); font-weight: var(--hw, 760); }
+.hero .title { font-family: var(--display); font-size: clamp(34px, 4.4vw, 56px); font-weight: 700; line-height: 1.05; }
+.hero .sub { color: #b5b5b5; margin-top: 10px; max-width: 46ch; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #3a3a3a; border: 1px solid #3a3a3a; margin-top: 22px; }
+.facts div { background: var(--graphite); padding: 10px 12px; }
+.facts b { display: block; font: 500 20px/1.2 var(--mono); color: #f7f7f7; }
+.facts span { font-size: 12.5px; color: #a3a3a3; }
+.slider { display: flex; align-items: center; gap: 12px; margin-top: 14px; font: 13px var(--mono); color: #b5b5b5; }
+.slider input { flex: 1; accent-color: #ffffff; }
+
+/* layout */
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+section { padding: 56px 0 8px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 24px; }
+section:first-of-type { border-top: 0; }
+.rail { font: 500 13px var(--mono); color: var(--green); padding-top: 10px; }
+.rail span { display: block; color: var(--ink-2); font-weight: 400; margin-top: 2px; }
+.body { display: grid; gap: 22px; min-width: 0; }
+.lede { font-size: 18px; color: var(--ink-2); }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.card { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 18px; min-width: 0; }
+.card h3 { margin: 0 0 8px; }
+.card p + p { margin-top: 8px; }
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; font-size: 14.5px; }
+.kv dt { color: var(--ink-2); }
+.kv dd { margin: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 600; color: var(--ink-2); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; }
+.pill { display: inline-block; font: 500 12px var(--mono); padding: 2px 8px; border-radius: 99px; background: var(--ink); color: var(--on-accent); white-space: nowrap; }
+.pill.warn { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink-2); }
+
+
+/* equations */
+.eq { background: var(--panel); border: 1px solid var(--rule); border-left: 3px solid var(--green); border-radius: 4px; padding: 16px 18px; display: grid; gap: 10px; }
+.eq-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.eq-head b { font-family: var(--display); font-size: 19px; }
+.eq-id { font: 500 12.5px var(--mono); color: var(--green); }
+.math { font: italic 19px/1.55 Georgia, "Times New Roman", serif; overflow-x: auto; padding: 6px 0; white-space: nowrap; }
+.math .r { font-style: normal; }
+.math sub, .math sup { font-size: 0.7em; }
+.eq .live { font: 13px var(--mono); color: var(--ink-2); }
+.eq .live b { color: var(--ink); font-weight: 500; }
+.eq p { font-size: 15px; }
+
+svg text { font-family: var(--mono); font-size: 11px; fill: var(--ink-2); }
+.chart { width: 100%; height: auto; display: block; }
+
+/* atlas */
+.atlas { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 18px; align-items: start; }
+.picker { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 12px; display: grid; gap: 10px; position: sticky; top: 12px; }
+.picker input { width: 100%; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 4px; background: var(--paper); color: var(--ink); font: 14px var(--body); }
+.glist { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; max-height: 520px; overflow-y: auto; }
+.glist button { font: 400 21px/1 var(--display); padding: 6px 0; border: 1px solid transparent; background: transparent; color: var(--ink); border-radius: 3px; cursor: pointer; }
+.glist button:hover { background: var(--wash); }
+.glist button[aria-pressed="true"] { background: var(--green); color: var(--on-accent); }
+.viewer { display: grid; gap: 14px; min-width: 0; }
+.vtop { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.vname { display: flex; gap: 14px; align-items: baseline; }
+.vname .ch { font: 500 44px/1 var(--display); color: var(--green); }
+.vname .id { font: 14px var(--mono); color: var(--ink-2); }
+.seg { display: inline-flex; justify-self: start; border: 1px solid var(--rule); border-radius: 5px; overflow: hidden; }
+.seg button { font: 500 13px var(--body); padding: 6px 12px; border: 0; background: var(--panel); color: var(--ink-2); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--rule); }
+.seg button[aria-pressed="true"] { background: var(--green); color: var(--on-accent); }
+.toggles { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13.5px; color: var(--ink-2); }
+.toggles label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.toggles input { accent-color: var(--green); }
+.stage { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; }
+.stage svg { width: 100%; height: auto; display: block; max-height: 620px; }
+.stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+.stats div { background: var(--panel); padding: 10px 12px; }
+.stats b { display: block; font: 500 17px/1.2 var(--mono); font-variant-numeric: tabular-nums; }
+.stats span { font-size: 12px; color: var(--ink-2); }
+.segtable { max-height: 380px; overflow: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--panel); }
+.segtable table { font-size: 12.5px; }
+.segtable th { position: sticky; top: 0; background: var(--panel); }
+.segtable tr.hl td { background: var(--wash); }
+.segtable td { font-family: var(--mono); white-space: nowrap; padding: 5px 9px; }
+.note { font-size: 13px; color: var(--ink-2); }
+
+/* fidel */
+.fidel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 28px; }
+.frow { display: grid; grid-template-columns: repeat(8, 1fr); }
+.frow button { font: 30px/1.5 var(--display); background: none; border: 0; color: var(--ink); cursor: pointer; border-radius: 3px; font-variation-settings: "wght" var(--fw, 400); font-weight: var(--fw, 400); }
+.frow button:hover { background: var(--ink); color: var(--on-accent); }
+.frow .empty { visibility: hidden; }
+.textsample { font-family: var(--display); font-size: 30px; line-height: 1.7; font-variation-settings: "wght" var(--tw, 400); font-weight: var(--tw, 400); }
+.waterfall { display: grid; gap: 4px; }
+.waterfall div { display: grid; grid-template-columns: 52px 1fr; align-items: baseline; gap: 12px; }
+.waterfall span { font: 12px var(--mono); color: var(--ink-2); }
+.waterfall p { font-family: var(--display); font-size: 34px; line-height: 1.3; max-width: none; white-space: nowrap; overflow: hidden; text-overflow: clip; }
+ul.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+ul.checks li { display: grid; grid-template-columns: 110px 1fr; gap: 14px; align-items: start; font-size: 15px; }
+.eth { font-family: var(--display); }
+footer { padding: 40px 24px 64px; color: var(--ink-2); font-size: 13px; text-align: left; max-width: 1240px; margin: 0 auto; }
+
+@media (max-width: 900px) {
+  .hero-in, .grid2, .grid3, .atlas, .fidel { grid-template-columns: 1fr; }
+  section { grid-template-columns: 1fr; gap: 8px; }
+  .picker { position: static; }
+  .glist { grid-template-columns: repeat(8, 1fr); max-height: 260px; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero .word { transition: font-variation-settings 0.15s, font-weight 0.15s; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <div class="word" id="heroWord" aria-label="Tsehay in Ethiopic">ፀሐይ</div>
+      <label class="slider" for="heroW"><span>wght</span><input id="heroW" type="range" min="100" max="900" value="760"><span id="heroWv" class="num">760</span></label>
+    </div>
+    <div>
+      <div class="title">Tsehay Slab</div>
+      <p class="sub">Type specification v1.0. A free, open-source variable Ethiopic slab serif, built from a measured pen skeleton and a measured slab construction. Every curve in the family is listed below with its maths.</p>
+      <div class="facts">
+        <div><b class="num" id="fGlyphs">495</b><span>Ethiopic glyphs</span></div>
+        <div><b>100–900</b><span>wght axis</span></div>
+        <div><b class="num" id="fSegs">0</b><span>skeleton segments</span></div>
+        <div><b>3</b><span>masters · 9 instances</span></div>
+        <div><b>1000</b><span>units per em</span></div>
+        <div><b>OFL 1.1</b><span>license</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="product">
+  <div class="rail">§1<span>Product</span></div>
+  <div class="body">
+    <h2>What Tsehay Slab is</h2>
+    <p class="lede">Tsehay (ፀሐይ, “sun”) is a free and open-source Ethiopic typeface for headlines, books, signs and screens. It writes Amharic, Ge'ez, Tigrinya and the other Ethiopic languages, with a matching Latin for mixed lines such as prices, dates and names. Anyone may use, modify and redistribute it under the SIL Open Font License.</p>
+    <div class="grid3">
+      <div class="card"><h3>Brief</h3>
+        <p>One family covering hairline to black, so the same letters work as a quiet caption and as a heavy sign. The slab feet give Ethiopic text a firm baseline that reads well at a distance.</p>
+        <p>Free for everyone: personal, commercial, print, web and apps. Fork it, extend it, ship it with your software.</p></div>
+      <div class="card"><h3>Parents</h3>
+        <dl class="kv"><dt>Pen paths</dt><dd>Menbere, Aleme Tadesse &amp; Sorkin Type</dd><dt>Construction</dt><dd>Bitter, Sol Matas</dd><dt>License</dt><dd>both SIL OFL 1.1</dd></dl>
+        <p class="note" style="margin-top:8px">Menbere gives where the pen goes; Bitter gives how the pen is shaped.</p></div>
+      <div class="card"><h3>Formats</h3>
+        <dl class="kv"><dt>Variable</dt><dd><code>TsehaySlab[wght].ttf</code>, <code>.woff2</code></dd><dt>Static</dt><dd>9 × OTF, 9 × TTF</dd><dt>Sources</dt><dd>3 UFO masters + designspace</dd><dt>Illustrator</dt><dd><code>TsehaySlab_AllGlyphs.ai</code> + <code>.jsx</code></dd><dt>SVG</dt><dd>1,485 glyph files</dd></dl></div>
+    </div>
+    <div class="card scroll">
+      <h3>Requirements and status</h3>
+      <table>
+        <thead><tr><th>ID</th><th>Requirement</th><th>Measure</th><th>Status</th></tr></thead>
+        <tbody id="reqs"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="metrics">
+  <div class="rail">§2<span>Metrics</span></div>
+  <div class="body">
+    <h2>Vertical system</h2>
+    <p>Menbere draws its Ethiopic body at almost exactly its own Latin cap height (742 against 758 units, 0.98×). Tsehay keeps that relationship and lands it on Bitter's grid: the Ethiopic body line is Bitter's cap height, and the tall stems of letters such as ተ ቀ ከ get a second line of their own.</p>
+    <div class="card"><svg id="zoneChart" class="chart" viewBox="0 0 1100 420" role="img" aria-label="Alignment zones with sample glyphs"></svg></div>
+    <div class="scroll card">
+      <table>
+        <thead><tr><th>Zone</th><th class="n">Height (u)</th><th>Source</th><th>Used for</th></tr></thead>
+        <tbody>
+          <tr><td>Ascender line, Ethiopic</td><td class="n" id="zAsc">805</td><td>Menbere ascending stems, scaled by E1</td><td>top slabs of ተ ቀ ከ ኸ …</td></tr>
+          <tr><td>Latin ascender (h)</td><td class="n">772</td><td>Bitter</td><td>Latin only</td></tr>
+          <tr><td>Body line = Latin cap height</td><td class="n">698</td><td>Bitter cap height</td><td>tops of ሀ ለ ሰ …, top slabs, round tops + overshoot</td></tr>
+          <tr><td>Latin x-height</td><td class="n">528</td><td>Bitter</td><td>Latin only</td></tr>
+          <tr><td>Baseline</td><td class="n">0</td><td>—</td><td>feet, foot slabs, round bottoms − overshoot</td></tr>
+          <tr><td>Overshoot</td><td class="n">6 / 9 / 15</td><td>Bitter ‘o’ at 100 / 400 / 900</td><td>round strokes on both lines</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="maths">
+  <div class="rail">§3<span>Construction<br>maths</span></div>
+  <div class="body">
+    <h2>From a pen path to an outline</h2>
+    <p>Each glyph starts as a set of pen strokes: cubic Bézier centre-lines, traced from Menbere Thin. Twelve rules turn those strokes into the outlines of every weight. Each rule below gives its formula, what it controls, and the values the font actually uses.</p>
+    <div id="eqs" class="body"></div>
+  </div>
+</section>
+
+<section id="atlas">
+  <div class="rail">§4<span>Curve atlas</span></div>
+  <div class="body">
+    <h2>Every curve, glyph by glyph</h2>
+    <p>Pick any of the 495 glyphs. The drawing shows its outline at the chosen weight with the pen skeleton on top: square points are on-curve, round points are handles, and the comb shows curvature (longer teeth mean a tighter curve). The table lists the maths of every skeleton segment. Hover a row to find its segment in the drawing.</p>
+    <div class="atlas">
+      <div class="picker">
+        <label for="gfilter" class="note">Find a glyph by character or code</label>
+        <input id="gfilter" type="text" placeholder="ሀ or 1200" autocomplete="off">
+        <div class="glist" id="glist" role="listbox" aria-label="Glyphs"></div>
+      </div>
+      <div class="viewer">
+        <div class="vtop">
+          <div class="vname"><span class="ch" id="vch">ሀ</span><span class="id" id="vid">uni1200 · U+1200</span></div>
+          <div class="seg" role="group" aria-label="Weight">
+            <button type="button" data-w="0" aria-pressed="false">Thin 100</button>
+            <button type="button" data-w="1" aria-pressed="true">Regular 400</button>
+            <button type="button" data-w="2" aria-pressed="false">Black 900</button>
+          </div>
+        </div>
+        <div class="toggles">
+          <label><input type="checkbox" id="tOut" checked> Outline</label>
+          <label><input type="checkbox" id="tSk" checked> Skeleton</label>
+          <label><input type="checkbox" id="tH" checked> Handles</label>
+          <label><input type="checkbox" id="tComb" checked> Curvature comb</label>
+          <label><input type="checkbox" id="tZ" checked> Zones</label>
+        </div>
+        <div class="stage"><svg id="stage" viewBox="0 0 1000 1300" role="img" aria-label="Glyph construction drawing"></svg></div>
+        <p class="note">The skeleton shown is the Regular master's pen path. Thin and Black use the same path with the per-weight vertical remap (E2) and widening (E3).</p>
+        <div class="stats" id="vstats"></div>
+        <div class="segtable"><table>
+          <thead><tr><th>Seg</th><th>P0</th><th>P1</th><th>P2</th><th>P3</th><th class="n">t₀</th><th class="n">t₁</th><th class="n">Turn °</th><th class="n">r min</th><th class="n">Length</th><th class="n">w</th></tr></thead>
+          <tbody id="segrows"></tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="weights">
+  <div class="rail">§5<span>Weight axis</span></div>
+  <div class="body">
+    <h2>Three masters, every weight in between</h2>
+    <p>The font stores three drawings of every glyph, Thin, Regular and Black, with identical point structure. Any weight is a straight-line blend between the two nearest masters (E12), so a stem at 650 sits exactly between Regular and Black by that proportion.</p>
+    <div class="grid2">
+      <div class="card"><svg id="axisChart" class="chart" viewBox="0 0 580 300" role="img" aria-label="Stroke dimensions across the weight axis"></svg></div>
+      <div class="card scroll"><table id="masterTable"></table></div>
+    </div>
+    <div class="card">
+      <label class="slider" for="textW" style="color:var(--ink-2)"><span>wght</span><input id="textW" type="range" min="100" max="900" value="400" style="accent-color:var(--green)"><span id="textWv" class="num">400</span></label>
+      <p class="textsample" id="textSample" style="max-width:none">ሁሉም የሰው ልጆች ሲወለዱ ነጻና በክብርና በመብትም እኩልነት ያላቸው ናቸው። የተፈጥሮ ማስተዋልና ሕሊና ስላላቸው አንዱ ሌላውን በወንድማማችነት መንፈስ መመልከት ይገባዋል። — Tsehay 2026, ቁ. 12</p>
+    </div>
+    <div class="waterfall card" id="waterfall"></div>
+  </div>
+</section>
+
+<section id="fidel">
+  <div class="rail">§6<span>Fidel</span></div>
+  <div class="body">
+    <h2>34 families × 8 orders</h2>
+    <p>The Amharic syllabary: each row is a consonant family, each column a vowel order (1st to 7th, then the <em>wa</em> form). Click any letter to open its curves in the atlas.</p>
+    <div class="seg" role="group" aria-label="Fidel weight" id="fidelW">
+      <button type="button" data-fw="200" aria-pressed="false">200</button>
+      <button type="button" data-fw="400" aria-pressed="true">400</button>
+      <button type="button" data-fw="700" aria-pressed="false">700</button>
+      <button type="button" data-fw="900" aria-pressed="false">900</button>
+    </div>
+    <div class="fidel" id="fidelGrid"></div>
+  </div>
+</section>
+
+<section id="qa">
+  <div class="rail">§7<span>Validation</span></div>
+  <div class="body">
+    <h2>What was checked</h2>
+    <div class="card"><ul class="checks" id="checks"></ul></div>
+    <div class="grid2">
+      <div class="card"><h3>Curve tension</h3><svg id="tensionChart" class="chart" viewBox="0 0 520 280" role="img" aria-label="Distribution of handle tension"></svg>
+        <p class="note">Handle tension of every skeleton curve that turns 15° or more. A circle is 0.552; higher numbers are squarer curves. The last bar collects handles of 1.0 and over, the near-square turns of letters such as ዘ and ጠ.</p></div>
+      <div class="card"><h3>Lighter in Black</h3><p class="note">These glyphs are drawn lighter than the Black master so their counters stay open (E10). They are the first candidates for a hand pass.</p>
+        <p class="eth" id="clampList" style="font-size:24px;line-height:1.6;margin-top:10px;max-width:none"></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="files">
+  <div class="rail">§8<span>Delivery</span></div>
+  <div class="body">
+    <h2>Files, license and limits</h2>
+    <p>Tsehay Slab is released under the SIL Open Font License 1.1. You can use it for anything, bundle it with software, and change it. Modified versions must stay under the OFL; selling the font files on their own is the one thing the license does not allow.</p>
+    <div class="grid2">
+      <div class="card"><h3>Package</h3>
+        <table><tbody>
+          <tr><td><code>fonts/variable/</code></td><td>TsehaySlab[wght].ttf · .woff2</td></tr>
+          <tr><td><code>fonts/static/</code></td><td>Thin → Black, OTF and TTF</td></tr>
+          <tr><td><code>illustrator/</code></td><td>Script that draws all 495 glyphs, one artboard each, with skeleton and weight layers (<code>.jsx</code>)</td></tr>
+          <tr><td><code>sources/</code></td><td>UFO masters + designspace for Glyphs, FontLab, RoboFont</td></tr>
+          <tr><td><code>scripts/</code></td><td>Python pipeline, <code>run_all.sh</code> rebuilds everything</td></tr>
+          <tr><td><code>illustrator/*.ai</code></td><td>The whole font in one Illustrator file: three weights, construction sheet, fidel chart</td></tr>
+          <tr><td><code>svg/</code></td><td>One SVG per glyph per weight (1,485 files)</td></tr>
+          <tr><td><code>documentation/</code></td><td>This specification and the specimen</td></tr>
+        </tbody></table></div>
+      <div class="card"><h3>Known limits</h3>
+        <ul style="margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px">
+          <li>No kerning yet; Ethiopic spacing comes from Menbere's side-bearings × a per-weight factor.</li>
+          <li>The three combining marks (U+135D–135F) sit at a fixed offset; there is no mark attachment.</li>
+          <li>The 144 glyphs listed in §7 are lighter in Black to keep counters open.</li>
+          <li>The construction is automatic: a designer's pass over the 34 base letters is the step that takes it to a finished release.</li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Tsehay Slab v1.0 · free and open source · Copyright 2026 The Tsehay Slab Project Authors · Derived from Menbere (2022, The Menbere Project Authors) and Bitter (2011, The Bitter Project Authors) · SIL Open Font License 1.1</footer>
+
+<script type="application/json" id="data">__DATA__</script>
+<script>
+(function () {
+"use strict";
+var D = JSON.parse(document.getElementById("data").textContent);
+var G = D.glyphs, Z = D.zones, MS = D.masters, MET = D.metrics;
+var MN = ["Thin", "Regular", "Black"];
+var byChar = {}; G.forEach(function (g, i) { byChar[g.c] = i; });
+var NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+function fmt(v, d) { return v === null || v === undefined ? "—" : (+v).toFixed(d === undefined ? 1 : d); }
+function bez(P, t) { var u = 1 - t; return [u*u*u*P[0][0] + 3*u*u*t*P[1][0] + 3*u*t*t*P[2][0] + t*t*t*P[3][0], u*u*u*P[0][1] + 3*u*u*t*P[1][1] + 3*u*t*t*P[2][1] + t*t*t*P[3][1]]; }
+function d1(P, t) { var u = 1 - t; return [3*u*u*(P[1][0]-P[0][0]) + 6*u*t*(P[2][0]-P[1][0]) + 3*t*t*(P[3][0]-P[2][0]), 3*u*u*(P[1][1]-P[0][1]) + 6*u*t*(P[2][1]-P[1][1]) + 3*t*t*(P[3][1]-P[2][1])]; }
+function d2(P, t) { return [6*(1-t)*(P[2][0]-2*P[1][0]+P[0][0]) + 6*t*(P[3][0]-2*P[2][0]+P[1][0]), 6*(1-t)*(P[2][1]-2*P[1][1]+P[0][1]) + 6*t*(P[3][1]-2*P[2][1]+P[1][1])]; }
+function kappa(P, t) { var a = d1(P, t), b = d2(P, t), den = Math.pow(a[0]*a[0] + a[1]*a[1], 1.5); return den < 1e-9 ? 0 : (a[0]*b[1] - a[1]*b[0]) / den; }
+var totalSegs = 0; G.forEach(function (g) { g.sk.forEach(function (s) { totalSegs += s.g.length; }); });
+document.getElementById("fSegs").textContent = totalSegs.toLocaleString("en-US");
+document.getElementById("fGlyphs").textContent = G.length;
+
+/* hero slider */
+var hw = document.getElementById("heroW");
+hw.addEventListener("input", function () { document.documentElement.style.setProperty("--hw", hw.value); document.getElementById("heroWv").textContent = hw.value; });
+
+/* requirements */
+var reqs = [
+  ["R1", "Ethiopic body aligns to the Latin cap height", "body line = 698 u = Bitter cap height", "met"],
+  ["R2", "Stroke weights follow the Latin slab at every weight", "Ethiopic stem = Bitter stem × Menbere Eth/Latin ratio (E4)", "met"],
+  ["R3", "Curves carry the Latin curve character", "median handle tension " + D.tension.tsehay_median.toFixed(3) + " vs Bitter 0.612", "met"],
+  ["R4", "All masters interpolate", "0 incompatible glyphs of " + G.length, "met"],
+  ["R5", "No pinholes or specks", "Thin 0 · Regular 0 · Black 1 speck of 2.2 u² (ፋ)", "met"],
+  ["R6", "Counters stay open in Black", "white ≥ 0.35 w, counters ≥ 22 % of Regular area (E10)", "met"],
+  ["R7", "Clean, faired outlines", "inflections " + D.fairness.raw + " → " + D.fairness.fair + " per 1000 u of pen path", "met"],
+  ["R8", "Kerning and mark positioning", "not yet built", "open"]
+];
+var rb = document.getElementById("reqs");
+reqs.forEach(function (r) { var tr = document.createElement("tr"); tr.innerHTML = "<td class='mono'>" + r[0] + "</td><td>" + r[1] + "</td><td>" + r[2] + "</td><td><span class='pill" + (r[3] === "open" ? " warn" : "") + "'>" + r[3] + "</span></td>"; rb.appendChild(tr); });
+
+/* ---------- §2 zone chart ---------- */
+function drawZones() {
+  var svg = document.getElementById("zoneChart"); svg.innerHTML = "";
+  var ink = css("--ink"), green = css("--green"), rule = css("--rule"), ink2 = css("--ink-2"), wash = css("--wash");
+  var s = 0.28, base = 335, x0 = 190;
+  var Y = function (y) { return base - y * s; };
+  var lines = [[Z.H_asc, "Ethiopic ascender " + Z.H_asc], [772, "Latin ascender 772"], [698, "Body = cap height 698"], [528, "Latin x-height 528"], [0, "Baseline 0"], [-230, "Descender −230"]];
+  lines.forEach(function (l, i) {
+    el("line", {x1: 150, x2: 1090, y1: Y(l[0]), y2: Y(l[0]), stroke: l[0] === 698 || l[0] === 0 ? green : rule, "stroke-width": l[0] === 698 || l[0] === 0 ? 1.4 : 1, "stroke-dasharray": l[0] === 772 || l[0] === 528 ? "4 4" : ""}, svg);
+    var latin = l[0] === 772 || l[0] === 528;
+    var t = el("text", latin ? {x: 1090, y: Y(l[0]) - 5, "text-anchor": "end"} : {x: 144, y: Y(l[0]) + 4, "text-anchor": "end"}, svg); t.textContent = l[1];
+  });
+  var x = x0 + 20, ox = 0;
+  ["ሀ", "ተ", "ዐ"].forEach(function (c, i) {
+    var g = G[byChar[c]]; if (!g) return;
+    el("path", {d: g.d[1], transform: "translate(" + x + "," + base + ") scale(" + s + "," + (-s) + ")", fill: i === 2 ? css("--green-2") : ink}, svg);
+    if (i === 2) ox = x + g.adv[1] * s / 2;
+    x += g.adv[1] * s + 90;
+  });
+  var t2 = el("text", {x: ox, y: Y(-40), "text-anchor": "middle"}, svg); t2.textContent = "round strokes: 9 u overshoot";
+}
+
+/* ---------- §3 equations ---------- */
+var m4 = MS.Regular, mT = MS.Thin, mB = MS.Black;
+var EQ = [
+ {id: "E1", t: "Scale into Bitter's grid", m: "s = <i>H</i><sub>body</sub> / (C<sub>1</sub> + r)", p: "C₁ is the median centre-line height of horizontal tangents at the top of the 34 base letters in Menbere Thin; r is its half stroke. The Ethiopic body therefore lands on Bitter's cap height.",
+  live: "C₁ = <b>" + Z.C1.toFixed(1) + "</b> · r = 29.1 · H<sub>body</sub> = <b>698</b> → s = <b>" + Z.scale.toFixed(4) + "</b> · ascender line = 698 + (" + Z.asc_end.toFixed(1) + " − " + Z.body_end.toFixed(1) + ")·s = <b>" + Z.H_asc + "</b>"},
+ {id: "E2", t: "Vertical remap: strokes grow inward", m: "y′ = Y<sub>0</sub> + (y·s − C<sub>0</sub>s)·(Y<sub>1</sub> − Y<sub>0</sub>) / ((C<sub>1</sub> − C<sub>0</sub>)s), &nbsp; Y<sub>0</sub> = w<sub>h</sub>/2 − ov, &nbsp; Y<sub>1</sub> = H<sub>body</sub> − w<sub>h</sub>/2 + ov",
+  p: "As a weight gets heavier, centre-lines move inward so that the outer edge of a round stroke stays on the baseline or the body line, plus Bitter's overshoot. Feet are then snapped to y = 0 and stem tops to 698 or 805.",
+  live: "C₀ = <b>" + Z.C0.toFixed(1) + "</b> · Regular: Y₀ = " + (m4.wh/2 - m4.ov).toFixed(1) + ", Y₁ = " + (698 - m4.wh/2 + m4.ov).toFixed(1) + " · Black: Y₀ = " + (mB.wh/2 - mB.ov).toFixed(1) + ", Y₁ = " + (698 - mB.wh/2 + mB.ov).toFixed(1)},
+ {id: "E3", t: "Horizontal widening", m: "x′ = c<sub>x</sub> + (x·s − c<sub>x</sub>)·[1 + ½ (w<sub>v</sub> − w<sub>v,Thin</sub>) / max(W, 150)]",
+  p: "Heavier strokes eat into counters. Each glyph's skeleton is widened about its centre by half of the stem weight added since Thin, so half of the counter loss is given back. W is the skeleton width of the glyph.",
+  live: "for a 600 u wide glyph: Regular × <b>" + (1 + 0.5*(m4.wv - mT.wv)/600).toFixed(3) + "</b> · Black × <b>" + (1 + 0.5*(mB.wv - mT.wv)/600).toFixed(3) + "</b>"},
+ {id: "E4", t: "Pen contrast", m: "w(θ) = w<sub>h</sub> + (w<sub>v</sub> − w<sub>h</sub>)·|sin θ|<sup>1.2</sup>, &nbsp; w<sub>v</sub> = stem<sub>Bitter</sub> × ρ<sub>Menbere</sub>",
+  p: "θ is the angle of the pen's direction from horizontal. A vertical stroke gets the full stem w<sub>v</sub>, a horizontal one the hairline w<sub>h</sub>. ρ is Menbere's ratio of Ethiopic to Latin stem (1.050 / 1.029 / 1.013); Black is multiplied by a further 0.88 for Ethiopic density.",
+  live: "Thin w<sub>v</sub>/w<sub>h</sub> = <b>" + mT.wv.toFixed(1) + " / " + mT.wh.toFixed(1) + "</b> · Regular <b>" + m4.wv.toFixed(1) + " / " + m4.wh.toFixed(1) + "</b> · Black <b>" + mB.wv.toFixed(1) + " / " + mB.wh.toFixed(1) + "</b>", chart: "contrast"},
+ {id: "E5", t: "Skeleton fairing", m: "p̃(s) = ∫ p(s′)·𝒩(s − s′; σ = 5 u) ds′, &nbsp; split where ẋ = 0 or ẏ = 0, &nbsp; fit min Σ‖B(u<sub>i</sub>) − p̃<sub>i</sub>‖², tol 2.5 u",
+  p: "The traced pen path is smoothed along its own length, cut at every horizontal and vertical extremum (the tangent there is made exactly horizontal or vertical), and refitted with Schneider's least-squares method. Spans within 2 u of a straight line become straight lines; lines within 3° of vertical or horizontal become exact.",
+  live: "curvature inflections per 1000 u of pen path: raw <b>" + D.fairness.raw + "</b> → faired <b>" + D.fairness.fair + "</b> (" + Math.round(100*(1 - D.fairness.fair/D.fairness.raw)) + " % fewer wobbles)"},
+ {id: "E6", t: "Handle tension", m: "τ<sub>0</sub> = ‖P<sub>1</sub> − P<sub>0</sub>‖ / ‖X − P<sub>0</sub>‖, &nbsp; τ<sub>1</sub> = ‖P<sub>2</sub> − P<sub>3</sub>‖ / ‖X − P<sub>3</sub>‖, &nbsp; τ′ = ½ τ<sub>Menbere</sub> + ½ τ<sub>Bitter</sub>",
+  p: "X is where the two handle lines meet. Tension says how square a curve is: 0.552 is a circle, higher is squarer. TrueType stores curves as runs of quadratics, so each run was first merged back into the one cubic a designer would draw before measuring. Every skeleton curve is then pulled halfway toward Bitter's median.",
+  live: "Menbere median <b>" + MET.tension.menbere_ethiopic.median.toFixed(3) + "</b> · Bitter lowercase <b>" + MET.tension.bitter_lowercase.median.toFixed(3) + "</b> · Tsehay final <b>" + D.tension.tsehay_median.toFixed(3) + "</b> (n = " + D.tension.n.toLocaleString("en-US") + ")"},
+ {id: "E7", t: "Offset curves by least squares", m: "O(t) = C(t) + n(t)·½w(θ(t)), &nbsp; min<sub>a₀,a₁</sub> Σ‖B(u<sub>i</sub>; A, A + a<sub>0</sub>t̂<sub>0</sub>, B − a<sub>1</sub>t̂<sub>1</sub>, B) − O(t<sub>i</sub>)‖²",
+  p: "Each side of each pen segment becomes one cubic. Its end points and end tangents are fixed; the two handle lengths solve a 2 × 2 normal-equation system against 11 samples of the true offset, with three Newton re-parameterisation passes. The arc-exact rule a = ‖handle‖·(1 − κd) is the starting guess.",
+  live: "one cubic per side per segment, in every master, so the three masters keep identical point structure"},
+ {id: "E8", t: "Joints", m: "m = 2(n<sub>a</sub> + n<sub>b</sub>) / ‖n<sub>a</sub> + n<sub>b</sub>‖², &nbsp; ‖m‖ = 1 / cos(φ/2) ≤ 2.0",
+  p: "Where two segments meet at an angle φ, both sides of the stroke use the mitred normal m, so straight edges meet exactly. The mitre is capped at 2.0 (φ ≤ 120°). A branch that ends on another stroke runs on into it by 0.42 w so the join is solid.",
+  live: "junction overlap Regular = <b>" + (0.42*m4.wv).toFixed(1) + " u</b> · Black = <b>" + (0.42*mB.wv).toFixed(1) + " u</b>"},
+ {id: "E9", t: "Terminals", m: "α = ∠(t̂<sub>end</sub>, vertical): &nbsp; α < 30° → horizontal cut, &nbsp; α > 60° → vertical cut, &nbsp; else ⊥ cut; &nbsp; S′ = S + t̂·λ",
+  p: "A stroke that ends freely is cut like a slab letter: stems on the horizontal, horizontal strokes on the vertical, true diagonals square to the stroke. Each side point S slides along the stroke direction t̂ until it meets the cut line, and its handle moves with it.",
+  live: "λ is limited to ±0.6 w so a cut never changes a stroke's length by more than that"},
+ {id: "E10", t: "Slab serifs", m: "o = min(o<sub>Bitter</sub>·0.75, 0.42·f), &nbsp; t<sub>slab</sub> = t<sub>Bitter</sub>·0.9·√k, &nbsp; bracket: h<sub>b</sub>, b = min(0.8o, 1.6h<sub>b</sub>), handles 0.55",
+  p: "Feet on the baseline get Bitter's bracketed slab; stem tops on the body and ascender lines get Bitter's one-sided left flag. f is the free white space beside the stem, found by casting horizontal rays against the glyph's other strokes at that weight, so two feet can never touch.",
+  live: "", chart: "serif"},
+ {id: "E11", t: "Counter protection", m: "k = min(1, gap / (1.35 w<sub>v</sub>)), &nbsp; A<sub>Black</sub>(counter) ≥ 0.22 A<sub>Regular</sub>(counter), &nbsp; k ≥ 0.7",
+  p: "gap is the closest centre-to-centre distance between two parts of the glyph that are not joined by ink. A weight factor k keeps at least 0.35 w of white space between them, and every counter that exists in Regular must survive in Black with at least 22 % of its area; if not, that glyph's Black steps down by 5 % until it does.",
+  live: "<b>" + D.qa.clamped + "</b> glyphs use k < 1 in Black (listed in §7)"},
+ {id: "E12", t: "Interpolation", m: "P(w) = P<sub>a</sub> + (P<sub>b</sub> − P<sub>a</sub>)·(w − w<sub>a</sub>)/(w<sub>b</sub> − w<sub>a</sub>), &nbsp; (w<sub>a</sub>, w<sub>b</sub>) ∈ {(100, 400), (400, 900)}",
+  p: "Every point of every glyph moves on a straight line between the two nearest masters. Overlaps are kept in the variable font (flagged for clean rendering) and merged in the static fonts. Tiny pinholes from very tight bends are filled by patches recorded on the skeleton as (stroke, segment, t, normal, tangent), which keep the same structure in every master.",
+  live: "masters at wght <b>100 · 400 · 900</b> · instances every 100"}
+];
+function drawEqs() {
+  var host = document.getElementById("eqs"); host.innerHTML = "";
+  EQ.forEach(function (e) {
+    var d = document.createElement("div"); d.className = "eq"; d.id = "eq-" + e.id.toLowerCase();
+    d.innerHTML = "<div class='eq-head'><b>" + e.t + "</b><span class='eq-id'>" + e.id + "</span></div><div class='math'>" + e.m + "</div><p>" + e.p + "</p>" + (e.live ? "<div class='live'>" + e.live + "</div>" : "");
+    if (e.chart) { var s = el("svg", {"class": "chart", viewBox: e.chart === "contrast" ? "0 0 620 230" : "0 0 620 250", role: "img", "aria-label": e.t + " chart"}); d.appendChild(s); e.svg = s; }
+    host.appendChild(d);
+  });
+  drawContrast(EQ[3].svg); drawSerif(EQ[9].svg);
+}
+function axes(svg, x0, y0, w, h, xt, yt, xl, yl) {
+  var ink2 = css("--ink-2"), rule = css("--rule");
+  xt.forEach(function (v) { var x = x0 + v[0] * w; el("line", {x1: x, x2: x, y1: y0, y2: y0 - h, stroke: rule}, svg); var t = el("text", {x: x, y: y0 + 16, "text-anchor": "middle"}, svg); t.textContent = v[1]; });
+  yt.forEach(function (v) { var y = y0 - v[0] * h; el("line", {x1: x0, x2: x0 + w, y1: y, y2: y, stroke: rule}, svg); var t = el("text", {x: x0 - 8, y: y + 4, "text-anchor": "end"}, svg); t.textContent = v[1]; });
+  if (xl) { var a = el("text", {x: x0 + w, y: y0 + 32, "text-anchor": "end"}, svg); a.textContent = xl; }
+  if (yl) { var b = el("text", {x: x0, y: y0 - h - 10}, svg); b.textContent = yl; }
+}
+function drawContrast(svg) {
+  svg.innerHTML = "";
+  var x0 = 56, y0 = 190, w = 520, h = 160, max = 200;
+  axes(svg, x0, y0, w, h, [[0, "0°"], [1/3, "30°"], [2/3, "60°"], [1, "90°"]], [[0, "0"], [0.25, "50"], [0.5, "100"], [0.75, "150"], [1, "200 u"]], "pen angle θ from horizontal", "stroke width w(θ)");
+  var cols = [css("--green-2"), css("--green"), css("--ink")];
+  MN.forEach(function (n, i) {
+    var m = MS[n], pts = [];
+    for (var a = 0; a <= 90; a += 2) { var s = Math.pow(Math.sin(a * Math.PI / 180), 1.2); pts.push((x0 + a / 90 * w).toFixed(1) + "," + (y0 - (m.wh + (m.wv - m.wh) * s) / max * h).toFixed(1)); }
+    el("polyline", {points: pts.join(" "), fill: "none", stroke: css("--ink"), "stroke-width": [1.4, 2.2, 3.4][i], "stroke-dasharray": ["5 4", "", ""][i]}, svg);
+    var t = el("text", {x: x0 + w + 4, y: y0 - m.wv / max * h + 4}, svg); t.textContent = n; t.setAttribute("fill", css("--ink"));
+  });
+}
+function drawSerif(svg) {
+  svg.innerHTML = "";
+  var ink = css("--ink"), green = css("--green"), ink2 = css("--ink-2"), wash = css("--wash");
+  MN.forEach(function (n, i) {
+    var m = MS[n], s = 0.55, cx = 100 + i * 200, base = 215;
+    var wv = m.wv, t = m.slab_t, o = m.foot_over, bh = m.brk_h, bw = Math.min(o * 0.8, bh * 1.6);
+    var X = function (x) { return cx + x * s; }, Y = function (y) { return base - y * s; };
+    var xl = -wv / 2, xr = wv / 2;
+    var d = "M" + X(xl - o) + " " + Y(0) + " L" + X(xr + o) + " " + Y(0) + " L" + X(xr + o) + " " + Y(t) + " L" + X(xr + bw) + " " + Y(t) +
+      " C" + X(xr + bw * 0.45) + " " + Y(t) + " " + X(xr) + " " + Y(t + bh * 0.45) + " " + X(xr) + " " + Y(t + bh) +
+      " L" + X(xr) + " " + Y(230) + " L" + X(xl) + " " + Y(230) + " L" + X(xl) + " " + Y(t + bh) +
+      " C" + X(xl) + " " + Y(t + bh * 0.45) + " " + X(xl - bw * 0.45) + " " + Y(t) + " " + X(xl - bw) + " " + Y(t) + " L" + X(xl - o) + " " + Y(t) + " Z";
+    el("path", {d: d, fill: ink}, svg);
+    el("line", {x1: X(xl - o), x2: X(xl), y1: Y(-16), y2: Y(-16), stroke: green, "stroke-width": 1.5}, svg);
+    var a = el("text", {x: X(xl - o / 2), y: Y(-16) + 14, "text-anchor": "middle"}, svg); a.textContent = "o " + o.toFixed(0);
+    el("line", {x1: X(xr + o) + 6, x2: X(xr + o) + 6, y1: Y(0), y2: Y(t), stroke: green, "stroke-width": 1.5}, svg);
+    var b = el("text", {x: X(xr + o) + 10, y: Y(t / 2) + 4}, svg); b.textContent = "t " + t.toFixed(0);
+    var c = el("text", {x: cx, y: 16, "text-anchor": "middle"}, svg); c.textContent = n + " · stem " + wv.toFixed(0) + " · bracket " + bh.toFixed(0);
+  });
+}
+
+/* ---------- §4 atlas ---------- */
+var cur = byChar["ሀ"] || 0, wi = 1, hlSeg = null;
+var glist = document.getElementById("glist");
+G.forEach(function (g, i) {
+  var b = document.createElement("button"); b.type = "button"; b.textContent = g.c; b.title = g.n + " U+" + g.u; b.dataset.i = i;
+  b.setAttribute("aria-pressed", i === cur ? "true" : "false");
+  b.addEventListener("click", function () { select(i); });
+  glist.appendChild(b);
+});
+document.getElementById("gfilter").addEventListener("input", function (e) {
+  var q = e.target.value.trim().toUpperCase().replace(/^U\+/, "");
+  Array.prototype.forEach.call(glist.children, function (b) {
+    var g = G[+b.dataset.i];
+    b.style.display = !q || q.indexOf(g.c) >= 0 || g.u.indexOf(q) === 0 || g.c === e.target.value.trim() ? "" : "none";
+  });
+});
+document.querySelectorAll(".viewer .seg button").forEach(function (b) {
+  b.addEventListener("click", function () { wi = +b.dataset.w; document.querySelectorAll(".viewer .seg button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); draw(); });
+});
+["tOut", "tSk", "tH", "tComb", "tZ"].forEach(function (id) { document.getElementById(id).addEventListener("change", draw); });
+function select(i) {
+  cur = i; hlSeg = null;
+  Array.prototype.forEach.call(glist.children, function (b) { b.setAttribute("aria-pressed", +b.dataset.i === i ? "true" : "false"); });
+  draw(); table();
+}
+function draw() {
+  var g = G[cur], svg = document.getElementById("stage"); svg.innerHTML = "";
+  var ink = css("--ink"), green = css("--green"), green2 = css("--green-2"), rule = css("--rule"), ink2 = css("--ink-2"), wash = css("--wash");
+  document.getElementById("vch").textContent = g.c;
+  document.getElementById("vid").textContent = g.n + " · U+" + g.u;
+  var adv = Math.max(g.adv[2], g.adv[1], 300);
+  var pad = 80, W = adv + 2 * pad, top = 1000, bot = -320;
+  svg.setAttribute("viewBox", (-pad) + " " + (-top) + " " + W + " " + (top - bot));
+  var root = el("g", {transform: "scale(1,-1)"}, svg);
+  if (document.getElementById("tZ").checked) {
+    [[0, "0"], [698, "698"], [Z.H_asc, String(Z.H_asc)], [-230, "−230"]].forEach(function (z) {
+      el("line", {x1: -pad, x2: adv + pad, y1: z[0], y2: z[0], stroke: z[0] === 0 || z[0] === 698 ? green2 : rule, "stroke-width": 2, "stroke-dasharray": z[0] === 0 || z[0] === 698 ? "" : "10 8"}, root);
+      var t = el("text", {x: -pad + 8, y: -z[0] - 8, "font-size": 26}, svg); t.textContent = z[1];
+    });
+    el("line", {x1: 0, x2: 0, y1: bot, y2: top, stroke: rule, "stroke-width": 2}, root);
+    el("line", {x1: g.adv[wi], x2: g.adv[wi], y1: bot, y2: top, stroke: rule, "stroke-width": 2}, root);
+  }
+  if (document.getElementById("tOut").checked) el("path", {d: g.d[wi], fill: wi === 1 && document.getElementById("tSk").checked ? wash : ink, stroke: wi === 1 && document.getElementById("tSk").checked ? ink2 : "none", "stroke-width": 1.5}, root);
+  var showSk = document.getElementById("tSk").checked, showH = document.getElementById("tH").checked, showC = document.getElementById("tComb").checked;
+  g.sk.forEach(function (st, si) {
+    st.g.forEach(function (P, j) {
+      var hl = hlSeg && hlSeg[0] === si && hlSeg[1] === j;
+      if (showC) {
+        var env = [];
+        for (var k = 0; k <= 16; k++) {
+          var t = k / 16, p = bez(P, t), dd = d1(P, t), L = Math.hypot(dd[0], dd[1]) || 1, n = [-dd[1] / L, dd[0] / L], kv = kappa(P, t);
+          var q = [p[0] - n[0] * kv * 2600, p[1] - n[1] * kv * 2600]; env.push(q[0].toFixed(1) + "," + q[1].toFixed(1));
+          el("line", {x1: p[0], y1: p[1], x2: q[0], y2: q[1], stroke: green2, "stroke-width": 1.2, opacity: 0.75}, root);
+        }
+        el("polyline", {points: env.join(" "), fill: "none", stroke: green2, "stroke-width": 1.4, opacity: 0.9}, root);
+      }
+      if (showSk) {
+        el("path", {d: "M" + P[0] + " C" + P[1] + " " + P[2] + " " + P[3], fill: "none", stroke: green, "stroke-width": hl ? 12 : 4.5, opacity: hlSeg && !hl ? 0.3 : 1, "stroke-linecap": "round"}, root);
+      }
+      if (showH && showSk && !st.st[j].s) {
+        el("line", {x1: P[0][0], y1: P[0][1], x2: P[1][0], y2: P[1][1], stroke: ink2, "stroke-width": 1.6}, root);
+        el("line", {x1: P[3][0], y1: P[3][1], x2: P[2][0], y2: P[2][1], stroke: ink2, "stroke-width": 1.6}, root);
+        el("circle", {cx: P[1][0], cy: P[1][1], r: 7, fill: css("--panel"), stroke: ink2, "stroke-width": 2}, root);
+        el("circle", {cx: P[2][0], cy: P[2][1], r: 7, fill: css("--panel"), stroke: ink2, "stroke-width": 2}, root);
+      }
+      if (showSk) {
+        [P[0], P[3]].forEach(function (q) { el("rect", {x: q[0] - 7, y: q[1] - 7, width: 14, height: 14, fill: green, stroke: css("--panel"), "stroke-width": 2}, root); });
+      }
+    });
+  });
+  stats();
+}
+function stats() {
+  var g = G[cur], segs = 0, curved = 0, rmin = 1e9, len = 0, free = 0, junc = 0, ts = [];
+  g.sk.forEach(function (st) { st.g.forEach(function (P, j) { var s = st.st[j]; segs++; if (!s.s) curved++; if (s.rmin && s.rmin < rmin) rmin = s.rmin; len += s.L; if (s.t) ts.push(s.t[0], s.t[1]); });
+    if (st.end && st.end.s) { [st.end.s, st.end.e].forEach(function (e) { if (e === "free") free++; else if (e === "junction") junc++; }); } });
+  ts.sort(function (a, b) { return a - b; });
+  var med = ts.length ? ts[Math.floor(ts.length / 2)] : null;
+  var items = [
+    [g.adv.join(" / "), "advance T / R / B"], [g.sk.length, "pen strokes"], [segs + " (" + curved + " curved)", "skeleton segments"],
+    [Math.round(len), "pen length (u)"], [rmin < 1e9 ? rmin.toFixed(1) : "—", "tightest radius (u)"], [med ? med.toFixed(3) : "—", "median tension"],
+    [free + " / " + junc, "free / joined ends"], [g.pts.join(" / "), "outline points T / R / B"],
+    [g.infl ? g.infl[0] + " → " + g.infl[1] : "—", "inflections /1000u"], [g.k < 1 ? "k = " + g.k : "full", "Black weight"]
+  ];
+  document.getElementById("vstats").innerHTML = items.map(function (x) { return "<div><b>" + x[0] + "</b><span>" + x[1] + "</span></div>"; }).join("");
+}
+function pt(p) { return Math.round(p[0]) + "," + Math.round(p[1]); }
+function table() {
+  var g = G[cur], rows = [];
+  g.sk.forEach(function (st, si) {
+    st.g.forEach(function (P, j) {
+      var s = st.st[j];
+      rows.push("<tr data-s='" + si + "' data-j='" + j + "'><td>" + (si + 1) + "." + (j + 1) + (s.s ? " ━" : "") + "</td><td>" + pt(P[0]) + "</td><td>" + pt(P[1]) + "</td><td>" + pt(P[2]) + "</td><td>" + pt(P[3]) + "</td><td class='n'>" + (s.t ? s.t[0].toFixed(3) : "—") + "</td><td class='n'>" + (s.t ? s.t[1].toFixed(3) : "—") + "</td><td class='n'>" + fmt(s.turn) + "</td><td class='n'>" + fmt(s.rmin) + "</td><td class='n'>" + fmt(s.L) + "</td><td class='n'>" + fmt(s.w) + "</td></tr>");
+    });
+  });
+  var tb = document.getElementById("segrows"); tb.innerHTML = rows.join("");
+  Array.prototype.forEach.call(tb.children, function (tr) {
+    tr.addEventListener("mouseenter", function () { hlSeg = [+tr.dataset.s, +tr.dataset.j]; tr.className = "hl"; draw(); });
+    tr.addEventListener("mouseleave", function () { hlSeg = null; tr.className = ""; draw(); });
+  });
+}
+
+/* ---------- §5 axis ---------- */
+function lerpM(key, w) {
+  var a = MS.Thin, b = MS.Regular, c = MS.Black;
+  if (w <= 400) return a[key] + (b[key] - a[key]) * (w - 100) / 300;
+  return b[key] + (c[key] - b[key]) * (w - 400) / 500;
+}
+function drawAxis() {
+  var svg = document.getElementById("axisChart"); svg.innerHTML = "";
+  var x0 = 50, y0 = 250, w = 420, h = 210, max = 200;
+  axes(svg, x0, y0, w, h, [[0, "100"], [3/8, "400"], [5/8, "600"], [1, "900"]], [[0, "0"], [0.5, "100"], [1, "200 u"]], "wght", "units");
+  var keys = [["wv", "stem", css("--ink"), ""], ["wh", "hairline", css("--ink"), "6 4"], ["slab_t", "slab", css("--ink-2"), ""], ["foot_over", "foot overhang", css("--ink-2"), "2 3"]];
+  keys.forEach(function (k) {
+    var pts = [];
+    for (var v = 100; v <= 900; v += 20) pts.push((x0 + (v - 100) / 800 * w).toFixed(1) + "," + (y0 - lerpM(k[0], v) / max * h).toFixed(1));
+    el("polyline", {points: pts.join(" "), fill: "none", stroke: k[2], "stroke-width": 2.2, "stroke-dasharray": k[3]}, svg);
+    var t = el("text", {x: x0 + w + 6, y: y0 - lerpM(k[0], 900) / max * h + 4}, svg); t.textContent = k[1]; t.setAttribute("fill", k[2]);
+    [100, 400, 900].forEach(function (v) { el("circle", {cx: x0 + (v - 100) / 800 * w, cy: y0 - lerpM(k[0], v) / max * h, r: 3.5, fill: k[2]}, svg); });
+  });
+  var rows = [["", "Thin 100", "Regular 400", "Black 900"],
+    ["Stem w<sub>v</sub>", "wv"], ["Hairline w<sub>h</sub>", "wh"], ["Contrast w<sub>h</sub>/w<sub>v</sub>", "c"], ["Overshoot", "ov"], ["Slab thickness", "slab_t"],
+    ["Foot overhang", "foot_over"], ["Top flag overhang", "top_over"], ["Bracket height", "brk_h"], ["Side-bearing factor", "sb_k"], ["Dot (፡ ።)", "dot"]];
+  var html = "<thead><tr>" + rows[0].map(function (x, i) { return "<th" + (i ? " class='n'" : "") + ">" + x + "</th>"; }).join("") + "</tr></thead><tbody>";
+  rows.slice(1).forEach(function (r) {
+    html += "<tr><td>" + r[0] + "</td>" + MN.map(function (n) { var m = MS[n]; var v = r[1] === "c" ? m.wh / m.wv : m[r[1]]; return "<td class='n'>" + (r[1] === "c" || r[1] === "sb_k" ? v.toFixed(2) : v.toFixed(1)) + "</td>"; }).join("") + "</tr>";
+  });
+  document.getElementById("masterTable").innerHTML = html + "</tbody>";
+}
+var tw = document.getElementById("textW");
+tw.addEventListener("input", function () { document.getElementById("textSample").style.setProperty("--tw", tw.value); document.getElementById("textWv").textContent = tw.value; });
+var wf = document.getElementById("waterfall");
+[100, 200, 300, 400, 500, 600, 700, 800, 900].forEach(function (v) {
+  var d = document.createElement("div"); d.innerHTML = "<span>" + v + "</span><p style='font-variation-settings:\"wght\" " + v + ";font-weight:" + v + "'>ፀሐይ ሀሁሂሃሄህሆ ለሉሊላሌልሎ Tsehay</p>"; wf.appendChild(d);
+});
+
+/* ---------- §6 fidel ---------- */
+var BASES = "ሀለሐመሠረሰሸቀበቨተቸኀነኘአከኸወዐዘዠየደጀገጠጨጰጸፀፈፐ";
+var fg = document.getElementById("fidelGrid");
+for (var bi = 0; bi < BASES.length; bi++) {
+  var row = document.createElement("div"); row.className = "frow";
+  for (var k = 0; k < 8; k++) {
+    var ch = String.fromCharCode(BASES.charCodeAt(bi) + k), b = document.createElement("button");
+    b.type = "button"; b.textContent = ch;
+    if (byChar[ch] === undefined) { b.className = "empty"; b.tabIndex = -1; b.setAttribute("aria-hidden", "true"); }
+    else { b.title = "Open " + ch + " in the curve atlas"; b.addEventListener("click", (function (c) { return function () { select(byChar[c]); document.getElementById("atlas").scrollIntoView({behavior: "smooth"}); }; })(ch)); }
+    row.appendChild(b);
+  }
+  fg.appendChild(row);
+}
+document.querySelectorAll("#fidelW button").forEach(function (b) {
+  b.addEventListener("click", function () { fg.style.setProperty("--fw", b.dataset.fw); document.querySelectorAll("#fidelW button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); });
+});
+
+/* ---------- §7 QA ---------- */
+var checks = [
+  ["pass", "Interpolation compatibility: 0 of " + G.length + " Ethiopic glyphs differ in point structure across the three masters."],
+  ["pass", "Pinholes, by exact boolean union (skia-pathops): Thin 0, Regular 0, Black 1 speck of 2.2 u² in ፋ (below one pixel at any print size)."],
+  ["pass", "Static fonts against the variable font at the same weight: identical advances; outlines differ only by sub-pixel edge rounding."],
+  ["pass", "Fairing: curvature inflections fell from " + D.fairness.raw + " to " + D.fairness.fair + " per 1000 u of pen path; on-curve points sit at every extremum."],
+  ["pass", "Curve character: median handle tension " + D.tension.tsehay_median.toFixed(3) + " (Bitter 0.612, Menbere 0.631)."],
+  ["note", D.qa.clamped + " glyphs drawn lighter in Black to keep counters open (list on the right)."],
+  ["open", "Kerning and mark attachment are not built yet."]
+];
+document.getElementById("checks").innerHTML = checks.map(function (c) { return "<li><span class='pill" + (c[0] === "pass" ? "" : " warn") + "'>" + c[0] + "</span><span>" + c[1] + "</span></li>"; }).join("");
+document.getElementById("clampList").textContent = G.filter(function (g) { return g.k < 1; }).map(function (g) { return g.c; }).join(" ");
+function drawTension() {
+  var svg = document.getElementById("tensionChart"); svg.innerHTML = "";
+  var x0 = 40, y0 = 230, w = 450, h = 180, bins = D.tension.bins, hist = D.tension.hist, mx = Math.max.apply(null, hist);
+  var X = function (v) { return x0 + (v - 0.3) / 0.7 * w; };
+  axes(svg, x0, y0, w, h, [[0, "0.30"], [0.25 / 0.7, "0.55"], [0.45 / 0.7, "0.75"], [1, "≥ 1.0"]], [[0, "0"], [1, (mx * 100).toFixed(0) + " %"]], "handle tension τ", "share of handles");
+  hist.forEach(function (v, i) { var a = X(bins[i]), b = X(bins[i + 1]); el("rect", {x: a + 1, y: y0 - v / mx * h, width: Math.max(b - a - 2, 1), height: v / mx * h, fill: css("--green-2"), opacity: 0.85}, svg); });
+  [[0.552, "circle", css("--ink-2"), "4 3"], [MET.tension.menbere_ethiopic.median, "Menbere", css("--ink-2"), "1 3"], [MET.tension.bitter_lowercase.median, "Bitter", css("--ink"), ""], [D.tension.tsehay_median, "Tsehay", css("--green"), ""]].forEach(function (m, i) {
+    el("line", {x1: X(m[0]), x2: X(m[0]), y1: y0, y2: y0 - h, stroke: m[2], "stroke-width": 1.8, "stroke-dasharray": m[3]}, svg);
+    var ly = y0 - h + 14 + i * 16;
+    el("line", {x1: x0 + w - 120, x2: x0 + w - 100, y1: ly - 4, y2: ly - 4, stroke: m[2], "stroke-width": 1.8, "stroke-dasharray": m[3]}, svg);
+    var t = el("text", {x: x0 + w - 94, y: ly}, svg); t.textContent = m[1] + " " + m[0].toFixed(3); t.setAttribute("fill", m[2]);
+  });
+}
+
+function drawAll() { drawZones(); drawEqs(); drawAxis(); drawTension(); draw(); }
+drawAll(); table();
+if (window.matchMedia) { var mq = window.matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", drawAll); }
+new MutationObserver(drawAll).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { drawZones(); });
+})();
+</script>
+</body>
+</html>

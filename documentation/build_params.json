@@ -1,0 +1,772 @@
+{
+ "clamped": {
+  "\u1215": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.99
+  },
+  "\u1217": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.97
+  },
+  "\u1237": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.98
+  },
+  "\u123f": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.99
+  },
+  "\u1241": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.87
+  },
+  "\u1244": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\u1245": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\u1247": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.74
+  },
+  "\u1248": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.88
+  },
+  "\u124c": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\u1250": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.85
+  },
+  "\u1251": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.74
+  },
+  "\u1253": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.8
+  },
+  "\u1254": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\u1255": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.75
+  },
+  "\u1258": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.82
+  },
+  "\u125c": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\u1267": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.98
+  },
+  "\u1268": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.8
+  },
+  "\u1269": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.76
+  },
+  "\u126a": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.73
+  },
+  "\u126b": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.73
+  },
+  "\u126c": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\u126d": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.73
+  },
+  "\u126e": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.73
+  },
+  "\u126f": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.73
+  },
+  "\u1271": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.95
+  },
+  "\u1279": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.92
+  },
+  "\u127c": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.87
+  },
+  "\u127d": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.74
+  },
+  "\u1286": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.98
+  },
+  "\u1287": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.98
+  },
+  "\u1296": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.99
+  },
+  "\u129e": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\u12b3": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.98
+  },
+  "\u12b4": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.84
+  },
+  "\u12c3": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.96
+  },
+  "\u12c4": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.84
+  },
+  "\u12cc": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.71
+  },
+  "\u12df": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.9
+  },
+  "\u12e7": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.91
+  },
+  "\u12ea": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.72
+  },
+  "\u12ec": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.84
+  },
+  "\u1315": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.94
+  },
+  "\u131d": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.77
+  },
+  "\u131e": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.9
+  },
+  "\u1327": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.84
+  },
+  "\u1328": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.85
+  },
+  "\u1329": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.85
+  },
+  "\u132a": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.85
+  },
+  "\u132b": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.88
+  },
+  "\u132c": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.77
+  },
+  "\u132d": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.78
+  },
+  "\u132e": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.84
+  },
+  "\u132f": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.8
+  },
+  "\u1337": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.97
+  },
+  "\u133f": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.98
+  },
+  "\u1346": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\u1347": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\u134e": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.94
+  },
+  "\u1359": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.73
+  },
+  "\u135d": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.74
+  },
+  "\u1363": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.84
+  },
+  "\u1364": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.88
+  },
+  "\u1365": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.85
+  },
+  "\u1366": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.85
+  },
+  "\u1367": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.96
+  },
+  "\u1368": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\u1369": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\u136a": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\u136b": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\u136c": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\u136d": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\u136e": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\u136f": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\u1370": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.71
+  },
+  "\u1371": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\u1372": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\u1373": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\u1374": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.83
+  },
+  "\u1375": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\u1376": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\u1377": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.72
+  },
+  "\u1378": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.73
+  },
+  "\u1379": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.75
+  },
+  "\u137a": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\u137b": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\u137c": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\u1386": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.86
+  },
+  "\u138b": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\u138c": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.84
+  },
+  "\u138d": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\u1392": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.93
+  },
+  "\u2d81": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.82
+  },
+  "\u2d88": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.99
+  },
+  "\u2d89": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\u2d90": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.85
+  },
+  "\u2dab": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\u2dac": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.87
+  },
+  "\u2dad": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.74
+  },
+  "\u2db8": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.85
+  },
+  "\u2db9": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.85
+  },
+  "\u2dba": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.85
+  },
+  "\u2dbb": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.88
+  },
+  "\u2dbc": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.77
+  },
+  "\u2dbd": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.78
+  },
+  "\u2dbe": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.85
+  },
+  "\u2dc1": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.75
+  },
+  "\u2dc4": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\u2dc5": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.77
+  },
+  "\u2dd0": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.78
+  },
+  "\u2dd1": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.78
+  },
+  "\u2dd2": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.78
+  },
+  "\u2dd3": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.78
+  },
+  "\u2dd4": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.79
+  },
+  "\u2dd5": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.79
+  },
+  "\u2dd6": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.78
+  },
+  "\u2ddd": {
+   "Thin": 1.0,
+   "Regular": 0.99,
+   "Black": 0.7
+  },
+  "\uab09": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\uab0a": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\uab0b": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\uab0c": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\uab0d": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.85
+  },
+  "\uab0e": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.85
+  },
+  "\uab11": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\uab12": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\uab13": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\uab14": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\uab15": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.73
+  },
+  "\uab16": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\uab20": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.83
+  },
+  "\uab21": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.83
+  },
+  "\uab22": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.83
+  },
+  "\uab23": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.72
+  },
+  "\uab24": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.76
+  },
+  "\uab25": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.72
+  },
+  "\uab26": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.83
+  },
+  "\uab28": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\uab29": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\uab2a": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\uab2b": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\uab2c": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\uab2d": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  },
+  "\uab2e": {
+   "Thin": 1.0,
+   "Regular": 1.0,
+   "Black": 0.7
+  }
+ },
+ "C0": 9.266018554475828,
+ "C1": 713.6818539102103,
+ "body_end": 724.6574459659208,
+ "asc_end": 838.8688740906873,
+ "H_body": 698,
+ "H_asc": 805,
+ "scale": 0.9397392430552051,
+ "masters": {
+  "Thin": {
+   "name": "Thin",
+   "wght": 100,
+   "wv": 22.05,
+   "wh": 20.947499999999998,
+   "ov": 6.0,
+   "slab_t": 19.35,
+   "foot_over": 67.5,
+   "top_over": 67.5,
+   "brk_h": 7.0,
+   "sb_k": 1.0,
+   "dot": 49.0
+  },
+  "Regular": {
+   "name": "Regular",
+   "wght": 400,
+   "wv": 83.3142857142857,
+   "wh": 63.52714285714284,
+   "ov": 9.0,
+   "slab_t": 46.35,
+   "foot_over": 58.5,
+   "top_over": 58.5,
+   "brk_h": 9.0,
+   "sb_k": 0.86,
+   "dot": 102.89999999999999
+  },
+  "Black": {
+   "name": "Black",
+   "wght": 900,
+   "wv": 179.1476923076923,
+   "wh": 129.8820769230769,
+   "ov": 15.0,
+   "slab_t": 99.9,
+   "foot_over": 41.25,
+   "top_over": 41.25,
+   "brk_h": 12.0,
+   "sb_k": 0.62,
+   "dot": 209.72
+  }
+ }
+}
