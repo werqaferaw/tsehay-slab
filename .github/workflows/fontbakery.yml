@@ -1,0 +1,33 @@
+name: Font Bakery
+
+# Checks the committed font binaries only. It never rebuilds the fonts.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  fontbakery:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Font Bakery
+        run: pip install --upgrade fontbakery
+
+      - name: Check variable font
+        run: fontbakery check-universal "fonts/variable/TsehaySlab[wght].ttf"
+
+      - name: Check static TTF
+        if: always()
+        run: fontbakery check-universal fonts/ttf/*.ttf
+
+      - name: Check static OTF
+        if: always()
+        run: fontbakery check-universal fonts/otf/*.otf
